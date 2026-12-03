@@ -1,0 +1,9 @@
+:HL["/splendidseller/_next/static/chunks/16v0_7105sof3.css","style"]
+:HL["/splendidseller/_next/static/media/41588bc4adb2b863-s.p.25_z0nxfvnd9o.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/splendidseller/_next/static/media/bc8ed407dc77c57a-s.p.1hey5yyym6mz_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/splendidseller/_next/static/media/cb4b92673aedbbad-s.p.0-95eo-012xnf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/splendidseller/_next/static/media/d582271c088c0f73-s.p.34k3f59fehpay.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/splendidseller/_next/static/media/edb99fec956915f8-s.p.32sris142tqlb.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"v2","h":96,"c":"$Q2"}]]
+0:{"b":"yBNItxgxPnajYaesNVKCe","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

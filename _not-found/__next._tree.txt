@@ -1,0 +1,4 @@
+:HL["/splendidseller/_next/static/chunks/16v0_7105sof3.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
+0:{"b":"yBNItxgxPnajYaesNVKCe","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
