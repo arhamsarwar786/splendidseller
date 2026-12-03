@@ -14,11 +14,11 @@ export const PROMO_BANNERS = [
 export const NAV_ITEMS = [
   "Home",
   "All collections",
-  "Christmas Gifts",
-  "New Arrivals",
+  "Toys",
+  "Fragrances",
+  "Home Accessories",
   "Beauty",
-  "Fragrance",
-  "Stanley",
+  "New Arrivals",
   "Contact",
   "Profile",
   "Orders",
@@ -41,20 +41,24 @@ export const HERO = {
 
 export const TRUST_POINTS = [
   {
-    title: "Authentic products",
-    description: "Genuine beauty & fragrance.",
-  },
-  {
-    title: "Fast shipping",
+    id: "shipping",
+    title: "Faster than ever shipping",
     description: "Reliable delivery on your order.",
   },
   {
+    id: "checkout",
+    title: "Secure checkout",
+    description: "Safe & protected payments.",
+  },
+  {
+    id: "returns",
     title: "Easy returns",
     description: "Simple & customer-friendly policy.",
   },
   {
-    title: "Secure checkout",
-    description: "Safe & protected payments.",
+    id: "authentic",
+    title: "Authentic products",
+    description: "Genuine beauty & fragrance.",
   },
 ] as const;
 
@@ -79,14 +83,19 @@ const placeholderProducts = (prefix: string): Product[] =>
 
 export const COLLECTIONS: Collection[] = [
   {
-    id: "christmas-gifts",
-    name: "Christmas Gifts",
-    products: placeholderProducts("xmas"),
+    id: "toys",
+    name: "Toys",
+    products: placeholderProducts("toys"),
   },
   {
-    id: "new-arrivals",
-    name: "New Arrivals",
-    products: placeholderProducts("new"),
+    id: "fragrances",
+    name: "Fragrances",
+    products: placeholderProducts("fragrance"),
+  },
+  {
+    id: "home-accessories",
+    name: "Home Accessories",
+    products: placeholderProducts("home"),
   },
   {
     id: "beauty",
@@ -94,14 +103,9 @@ export const COLLECTIONS: Collection[] = [
     products: placeholderProducts("beauty"),
   },
   {
-    id: "fragrance",
-    name: "Fragrance",
-    products: placeholderProducts("fragrance"),
-  },
-  {
-    id: "stanley",
-    name: "Stanley",
-    products: placeholderProducts("stanley"),
+    id: "new-arrivals",
+    name: "New Arrivals",
+    products: placeholderProducts("new"),
   },
 ];
 
@@ -114,9 +118,9 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      "Reliable delivery on my order and the checkout felt secure. I’ll be back for Christmas Gifts next.",
+      "Reliable delivery on my order and the checkout felt secure. I’ll be back for Home Accessories next.",
     name: "Noah K.",
-    detail: "Christmas Gifts",
+    detail: "Home Accessories",
   },
   {
     quote:
@@ -135,7 +139,7 @@ export const FAQS = [
   {
     question: "How fast is shipping?",
     answer:
-      "We offer fast shipping with reliable delivery on your order. Timing can vary by destination.",
+      "We offer faster than ever shipping with reliable delivery on your order. Timing can vary by destination.",
   },
   {
     question: "What is your returns policy?",

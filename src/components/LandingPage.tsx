@@ -109,7 +109,16 @@ export function LandingPage({ themeId, fontId }: Props) {
           </div>
           <div className="hero__veil" aria-hidden />
           <div className="hero__content">
-            <p className="hero__brand">{SITE.name}</p>
+            <div className="hero__logo-box">
+              <Image
+                src="/eagle-logo.png"
+                alt={SITE.name}
+                width={140}
+                height={140}
+                className="hero__logo"
+                priority
+              />
+            </div>
             <p className="hero__eyebrow">{HERO.eyebrow}</p>
             <h1 className="hero__headline">{HERO.headline}</h1>
             <p className="hero__subcopy">{HERO.subcopy}</p>
@@ -133,7 +142,10 @@ export function LandingPage({ themeId, fontId }: Props) {
           <section className="trust" aria-label="Trust points">
             <ul className="trust__grid">
               {TRUST_POINTS.map((point) => (
-                <li key={point.title}>
+                <li key={point.id}>
+                  <span className="trust__icon" aria-hidden>
+                    <TrustIcon id={point.id} />
+                  </span>
                   <h3>{point.title}</h3>
                   <p>{point.description}</p>
                 </li>
@@ -142,7 +154,38 @@ export function LandingPage({ themeId, fontId }: Props) {
           </section>
         </Reveal>
 
-        <div id="collections">
+        <Reveal>
+          <section
+            className="category-strip"
+            aria-label="Shop by category"
+            id="collections"
+          >
+            <div className="category-strip__head">
+              <h2>Shop by category</h2>
+              <p>Click a category to jump straight into its products.</p>
+            </div>
+            <ul className="category-strip__track">
+              {COLLECTIONS.map((collection) => (
+                <li key={collection.id}>
+                  <a
+                    href={`#${collection.id}`}
+                    className="category-card"
+                  >
+                    <span className="category-card__visual" aria-hidden>
+                      <CategoryGlyph name={collection.name} />
+                    </span>
+                    <span className="category-card__label">
+                      {collection.name}
+                    </span>
+                    <span className="category-card__cta">Shop now →</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </Reveal>
+
+        <div>
           {COLLECTIONS.map((collection, collectionIndex) => (
             <Reveal key={collection.id} delay={collectionIndex * 40}>
               <section
@@ -152,6 +195,9 @@ export function LandingPage({ themeId, fontId }: Props) {
               >
                 <div className="collection__head">
                   <h2 id={`${collection.id}-heading`}>{collection.name}</h2>
+                  <a href={`#${collection.id}`} className="collection__link">
+                    View all
+                  </a>
                 </div>
                 <ul className="product-grid">
                   {collection.products.map((product) => (
@@ -267,6 +313,83 @@ function slugify(value: string) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
+}
+
+function TrustIcon({ id }: { id: string }) {
+  switch (id) {
+    case "shipping":
+      return (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path
+            d="M3 7.5h11v8H3v-8Z"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M14 10h4.2L21 13.2V15.5h-7V10Z"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <circle cx="7" cy="16.5" r="1.6" stroke="currentColor" strokeWidth="1.5" />
+          <circle cx="17" cy="16.5" r="1.6" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+      );
+    case "checkout":
+      return (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <rect
+            x="5"
+            y="10"
+            width="14"
+            height="10"
+            rx="2"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M8 10V8a4 4 0 0 1 8 0v2"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <circle cx="12" cy="15" r="1.2" fill="currentColor" />
+        </svg>
+      );
+    case "returns":
+      return (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <circle cx="12" cy="12" r="8.25" stroke="currentColor" strokeWidth="1.5" />
+          <path
+            d="M8.2 10.2H13a2.6 2.6 0 1 1 0 5.2H9.5"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+          <path
+            d="M10 8.2 8 10.2l2 2"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    default:
+      return (
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+          <path
+            d="M12 3.5 14.1 8l4.9.5-3.7 3.3 1.1 4.8L12 14.6 7.6 16.6l1.1-4.8L5 8.5 9.9 8 12 3.5Z"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+  }
+}
+
+function CategoryGlyph({ name }: { name: string }) {
+  const label = name.slice(0, 1).toUpperCase();
+  return <span className="category-card__glyph">{label}</span>;
 }
 
 function MenuIcon() {
