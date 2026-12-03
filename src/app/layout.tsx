@@ -6,6 +6,7 @@ import {
   Libre_Baskerville,
   Sora,
 } from "next/font/google";
+import { asset } from "@/lib/assets";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -49,13 +50,13 @@ export const metadata: Metadata = {
     "Luxury fragrances and beauty essentials — authentic products, fast shipping, and secure checkout.",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: asset("/favicon.ico"), sizes: "any" },
+      { url: asset("/favicon-16.png"), sizes: "16x16", type: "image/png" },
+      { url: asset("/favicon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: asset("/icon-192.png"), sizes: "192x192", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
-    shortcut: "/favicon.ico",
+    apple: [{ url: asset("/apple-touch-icon.png"), sizes: "180x180" }],
+    shortcut: asset("/favicon.ico"),
   },
 };
 

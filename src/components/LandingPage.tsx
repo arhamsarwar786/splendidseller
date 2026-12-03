@@ -9,6 +9,7 @@ import {
   SITE,
   TRUST_POINTS,
 } from "@/lib/content";
+import { asset } from "@/lib/assets";
 import type { FontId } from "@/lib/fonts";
 import { THEMES, type ThemeId } from "@/lib/themes";
 import { Faq } from "@/components/Faq";
@@ -52,12 +53,13 @@ export function LandingPage({ themeId, fontId }: Props) {
 
         <Link href={theme.route} className="brand">
           <Image
-            src="/eagle-logo.png"
+            src={asset("/eagle-logo.png")}
             alt=""
             width={56}
             height={56}
             className="brand__mark"
             priority
+            unoptimized
           />
           <span className="brand__name">{SITE.name}</span>
         </Link>
@@ -99,24 +101,26 @@ export function LandingPage({ themeId, fontId }: Props) {
         <section className="hero" aria-label="Hero">
           <div className="hero__media">
             <Image
-              src="/hero-banner.jpg"
+              src={asset("/hero-banner.jpg")}
               alt="Splendidseller luxury beauty and fragrance campaign"
               fill
               priority
               sizes="100vw"
               className="hero__banner"
+              unoptimized
             />
           </div>
           <div className="hero__veil" aria-hidden />
           <div className="hero__content">
             <div className="hero__logo-box">
               <Image
-                src="/eagle-logo.png"
+                src={asset("/eagle-logo.png")}
                 alt={SITE.name}
                 width={140}
                 height={140}
                 className="hero__logo"
                 priority
+                unoptimized
               />
             </div>
             <p className="hero__eyebrow">{HERO.eyebrow}</p>
